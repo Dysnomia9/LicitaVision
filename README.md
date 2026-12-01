@@ -73,3 +73,7 @@ oficialmente a ChileCompra ni a Mercado Público.
 El modelo Django separa regiones, organismos y unidades compradoras, cat?logo y licitaciones en las aplicaciones `geography`, `organizations`, `catalog` y `tenders`. Las relaciones, restricciones y correspondencias con Mercado P?blico est?n documentadas en [docs/database.md](docs/database.md).
 
 Para desarrollo, instala `pip install -r requirements-dev.txt`, configura `.env` a partir de `.env.example`, inicia PostgreSQL con `docker compose up -d` y ejecuta `python manage.py migrate` y `python -m pytest`. La cuenta PostgreSQL necesita permiso para crear la base de pruebas.
+
+## Sincronización de licitaciones
+
+Configure `.env`, inicie PostgreSQL y aplique las migraciones. Ejecute `python manage.py sync_tenders --code 1000-27-LP26` para una licitación, o `python manage.py sync_tenders --active --limit 10 --delay 1` para activas. Agregue `--dry-run` para validar sin guardar. Consulte [la documentación de sincronización](docs/synchronization.md) para detalles y limitaciones.

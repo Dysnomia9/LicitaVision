@@ -70,6 +70,9 @@ jobs:
       - name: Comprobar migraciones pendientes
         run: python manage.py makemigrations --check --dry-run
 
+      - name: Validar esquema OpenAPI
+        run: python manage.py spectacular --file schema.yml --validate --fail-on-warn
+
       - name: Aplicar migraciones
         run: python manage.py migrate --noinput
 

@@ -77,3 +77,7 @@ Para desarrollo, instala `pip install -r requirements-dev.txt`, configura `.env`
 ## Sincronización de licitaciones
 
 Configure `.env`, inicie PostgreSQL y aplique las migraciones. Ejecute `python manage.py sync_tenders --code 1000-27-LP26` para una licitación, o `python manage.py sync_tenders --active --limit 10 --delay 1` para activas. Agregue `--dry-run` para validar sin guardar. Consulte [la documentación de sincronización](docs/synchronization.md) para detalles y limitaciones.
+
+## API REST
+
+Con PostgreSQL activo y migraciones aplicadas, ejecuta `python manage.py runserver`. Consulta `http://localhost:8000/api/v1/`, Swagger en `/api/docs/` y el esquema en `/api/schema/`. La configuraci?n, filtros, ejemplos y limitaciones est?n en [docs/api.md](docs/api.md).

@@ -1,0 +1,911 @@
+openapi: 3.0.3
+info:
+  title: LicitaVision API
+  version: 1.0.0
+  description: API REST para consulta y an?lisis de licitaciones p?blicas chilenas.
+paths:
+  /api/v1/categories/:
+    get:
+      operationId: v1_categories_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Cat?logo
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCategoryList'
+          description: ''
+  /api/v1/categories/{external_code}/:
+    get:
+      operationId: v1_categories_retrieve
+      parameters:
+      - in: path
+        name: external_code
+        schema:
+          type: string
+        required: true
+      tags:
+      - Cat?logo
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Category'
+          description: ''
+  /api/v1/health/:
+    get:
+      operationId: v1_health_retrieve
+      tags:
+      - Sistema
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+          description: ''
+        '503':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+          description: ''
+  /api/v1/organizations/:
+    get:
+      operationId: v1_organizations_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Organismos
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedOrganizationList'
+          description: ''
+  /api/v1/organizations/{external_code}/:
+    get:
+      operationId: v1_organizations_retrieve
+      parameters:
+      - in: path
+        name: external_code
+        schema:
+          type: string
+        required: true
+      tags:
+      - Organismos
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Organization'
+          description: ''
+  /api/v1/products/:
+    get:
+      operationId: v1_products_list
+      parameters:
+      - in: query
+        name: category__external_code
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - Cat?logo
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedProductList'
+          description: ''
+  /api/v1/products/{external_code}/:
+    get:
+      operationId: v1_products_retrieve
+      parameters:
+      - in: path
+        name: external_code
+        schema:
+          type: string
+        required: true
+      tags:
+      - Cat?logo
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+          description: ''
+  /api/v1/purchasing-units/:
+    get:
+      operationId: v1_purchasing_units_list
+      parameters:
+      - in: query
+        name: commune__icontains
+        schema:
+          type: string
+      - in: query
+        name: organization__external_code
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: region
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPurchasingUnitList'
+          description: ''
+  /api/v1/regions/:
+    get:
+      operationId: v1_regions_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedRegionList'
+          description: ''
+  /api/v1/statuses/:
+    get:
+      operationId: v1_statuses_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      tags:
+      - v1
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedStatusList'
+          description: ''
+  /api/v1/tenders/:
+    get:
+      operationId: v1_tenders_list
+      parameters:
+      - in: query
+        name: category
+        schema:
+          type: string
+      - in: query
+        name: closing_from
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: closing_to
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: commune
+        schema:
+          type: string
+      - in: query
+        name: currency
+        schema:
+          type: string
+      - in: query
+        name: is_open
+        schema:
+          type: boolean
+          enum:
+          - 'false'
+          - 'true'
+        description: |-
+          * `true` - true
+          * `false` - false
+      - in: query
+        name: is_renewable
+        schema:
+          type: boolean
+          enum:
+          - 'false'
+          - 'true'
+        description: |-
+          * `true` - true
+          * `false` - false
+      - in: query
+        name: max_amount
+        schema:
+          type: number
+      - in: query
+        name: min_amount
+        schema:
+          type: number
+      - name: ordering
+        required: false
+        in: query
+        description: Qué campo usar para ordenar los resultados.
+        schema:
+          type: string
+      - in: query
+        name: organization
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: Un número de página dentro del conjunto de resultados paginado.
+        schema:
+          type: integer
+      - name: page_size
+        required: false
+        in: query
+        description: Número de resultados a devolver por página.
+        schema:
+          type: integer
+      - in: query
+        name: product
+        schema:
+          type: string
+      - in: query
+        name: published_from
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: published_to
+        schema:
+          type: string
+          format: date
+      - in: query
+        name: region
+        schema:
+          type: number
+      - in: query
+        name: region_name
+        schema:
+          type: string
+      - name: search
+        required: false
+        in: query
+        description: Un término de búsqueda.
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: integer
+      - in: query
+        name: tender_type
+        schema:
+          type: string
+      tags:
+      - Licitaciones
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTenderListList'
+          description: ''
+  /api/v1/tenders/{external_code}/:
+    get:
+      operationId: v1_tenders_retrieve
+      parameters:
+      - in: path
+        name: external_code
+        schema:
+          type: string
+        required: true
+      tags:
+      - Licitaciones
+      security:
+      - cookieAuth: []
+      - basicAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TenderDetail'
+          description: ''
+components:
+  schemas:
+    Category:
+      type: object
+      properties:
+        external_code:
+          type: string
+          maxLength: 100
+        name:
+          type: string
+      required:
+      - external_code
+      - name
+    Health:
+      type: object
+      properties:
+        status:
+          type: string
+        database:
+          type: string
+      required:
+      - database
+      - status
+    Organization:
+      type: object
+      properties:
+        external_code:
+          type: string
+          maxLength: 100
+        name:
+          type: string
+          maxLength: 500
+      required:
+      - external_code
+      - name
+    PaginatedCategoryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Category'
+    PaginatedOrganizationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Organization'
+    PaginatedProductList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+    PaginatedPurchasingUnitList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/PurchasingUnit'
+    PaginatedRegionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Region'
+    PaginatedStatusList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Status'
+    PaginatedTenderListList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TenderList'
+    Product:
+      type: object
+      properties:
+        external_code:
+          type: string
+          maxLength: 100
+        name:
+          type: string
+          maxLength: 500
+        category:
+          allOf:
+          - $ref: '#/components/schemas/Category'
+          readOnly: true
+      required:
+      - category
+      - external_code
+      - name
+    PurchasingUnit:
+      type: object
+      properties:
+        external_code:
+          type: string
+          maxLength: 100
+        name:
+          type: string
+          maxLength: 500
+        organization:
+          allOf:
+          - $ref: '#/components/schemas/Organization'
+          readOnly: true
+        region:
+          allOf:
+          - $ref: '#/components/schemas/Region'
+          readOnly: true
+        address:
+          type: string
+          maxLength: 500
+        commune:
+          type: string
+          maxLength: 200
+      required:
+      - external_code
+      - name
+      - organization
+      - region
+    Region:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 200
+      required:
+      - id
+      - name
+    Status:
+      type: object
+      properties:
+        code:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        name:
+          type: string
+          maxLength: 200
+      required:
+      - code
+      - name
+    TenderDetail:
+      type: object
+      properties:
+        external_code:
+          type: string
+          maxLength: 100
+        name:
+          type: string
+          maxLength: 500
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status'
+          readOnly: true
+        tender_type:
+          type: string
+          maxLength: 200
+        organization:
+          allOf:
+          - $ref: '#/components/schemas/Organization'
+          readOnly: true
+        purchasing_unit:
+          allOf:
+          - $ref: '#/components/schemas/PurchasingUnit'
+          readOnly: true
+        region:
+          type: string
+          readOnly: true
+          nullable: true
+        commune:
+          type: string
+          readOnly: true
+        currency:
+          type: string
+          maxLength: 50
+        estimated_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          nullable: true
+        publication_date:
+          type: string
+          format: date-time
+          nullable: true
+        closing_date:
+          type: string
+          format: date-time
+          nullable: true
+        estimated_award_date:
+          type: string
+          format: date-time
+          nullable: true
+        is_renewable:
+          type: boolean
+          nullable: true
+        description:
+          type: string
+        funding_source:
+          type: string
+        award_date:
+          type: string
+          format: date-time
+          nullable: true
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TenderItem'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - commune
+      - created_at
+      - external_code
+      - items
+      - name
+      - organization
+      - purchasing_unit
+      - region
+      - status
+      - updated_at
+    TenderItem:
+      type: object
+      properties:
+        sequence:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        description:
+          type: string
+        product:
+          allOf:
+          - $ref: '#/components/schemas/Product'
+          readOnly: true
+        quantity:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,16}(?:\.\d{0,4})?$
+          nullable: true
+        unit_of_measure:
+          type: string
+          maxLength: 100
+      required:
+      - product
+      - sequence
+    TenderList:
+      type: object
+      properties:
+        external_code:
+          type: string
+          maxLength: 100
+        name:
+          type: string
+          maxLength: 500
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status'
+          readOnly: true
+        tender_type:
+          type: string
+          maxLength: 200
+        organization:
+          allOf:
+          - $ref: '#/components/schemas/Organization'
+          readOnly: true
+        purchasing_unit:
+          allOf:
+          - $ref: '#/components/schemas/UnitSummary'
+          readOnly: true
+        region:
+          type: string
+          readOnly: true
+          nullable: true
+        commune:
+          type: string
+          readOnly: true
+        currency:
+          type: string
+          maxLength: 50
+        estimated_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,18}(?:\.\d{0,2})?$
+          nullable: true
+        publication_date:
+          type: string
+          format: date-time
+          nullable: true
+        closing_date:
+          type: string
+          format: date-time
+          nullable: true
+        estimated_award_date:
+          type: string
+          format: date-time
+          nullable: true
+        is_renewable:
+          type: boolean
+          nullable: true
+      required:
+      - commune
+      - external_code
+      - name
+      - organization
+      - purchasing_unit
+      - region
+      - status
+    UnitSummary:
+      type: object
+      properties:
+        external_code:
+          type: string
+        name:
+          type: string
+      required:
+      - external_code
+      - name
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid

@@ -7,3 +7,6 @@ __pycache__/
 .pytest_cache/
 db.sqlite3
 db.sqlite3.local-backup
+db.sqlite3
+.coverage
+htmlcov/

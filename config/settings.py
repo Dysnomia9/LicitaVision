@@ -44,6 +44,9 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    "apps.geography.apps.GeographyConfig",
+    "apps.organizations.apps.OrganizationsConfig",
+    "apps.catalog.apps.CatalogConfig",
     "apps.tenders.apps.TendersConfig",
 
     "rest_framework",

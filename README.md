@@ -67,3 +67,9 @@ Punta Arenas, Chile.
 
 LicitaVision es un proyecto independiente y no está afiliado
 oficialmente a ChileCompra ni a Mercado Público.
+
+## Arquitectura de datos
+
+El modelo Django separa regiones, organismos y unidades compradoras, cat?logo y licitaciones en las aplicaciones `geography`, `organizations`, `catalog` y `tenders`. Las relaciones, restricciones y correspondencias con Mercado P?blico est?n documentadas en [docs/database.md](docs/database.md).
+
+Para desarrollo, instala `pip install -r requirements-dev.txt`, configura `.env` a partir de `.env.example`, inicia PostgreSQL con `docker compose up -d` y ejecuta `python manage.py migrate` y `python -m pytest`. La cuenta PostgreSQL necesita permiso para crear la base de pruebas.
